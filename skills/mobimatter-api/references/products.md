@@ -102,3 +102,38 @@ Alongside these, `orderLineItem.oneClickInstall` gives `{ ios, android }` deep
 links that launch the device's native eSIM installer — a better default than
 showing a QR code to someone already on their phone. Present only when an LPA
 exists.
+
+## Test products
+
+There is no separate sandbox, but there are three $0.01 test products on the
+production API. They return the same response shapes as real products; MobiMatter
+generates the eSIM details and no provider is involved. Point the developer at them
+for a first end-to-end run of the code you generate.
+
+| Product | `productId` | `productCategory` |
+|---|---|---|
+| Test 1 GB | `75b98dc7-c026-48c1-9fee-465681382d39` | `esim_realtime` |
+| Test 2GB | `24f5ebfc-4335-4227-9ef6-d9482502e32e` | `esim_realtime` |
+| TopUp Test 1 GB | `2087df0d-9d5d-4035-83d0-3374e49fbaf2` | `esim_addon` |
+
+- **Off by default.** A Partner Portal Admin turns on *Enable test products in your
+  account* on the API page. Until then `GET /api/v2/products` does not return them
+  and ordering one fails.
+- **Real orders.** Each one takes $0.01 from the wallet and every rule in `SKILL.md`
+  still applies. You still never place one yourself.
+- **In the catalogue while enabled.** A catalogue sync picks them up. Tell the
+  developer to turn the setting off after testing, or to keep these ids out of what
+  customers can buy.
+- **Not installable.** Complete returns a generated QR, LPA, ICCID and phone number
+  that give no connectivity. ICCIDs are 25 digits (real ones are 19 or 20); phone
+  numbers are `999` plus nine digits with no `+`. Validation or columns sized for
+  real values reject them.
+- **Top-up changes usage.** `esim.status` is `Available` until a TopUp Test 1 GB is
+  ordered against the eSIM's order id. It then reads `Installed`, with a second
+  package and random usage and location.
+- **Refund is free.** Refund top-ups before the eSIM they belong to. A refund of an
+  eSIM that still has top-ups is accepted but held for manual review by MobiMatter.
+- **Not covered:** `esim_replacement`, `esim_delayed`, and therefore the completion
+  webhook, which fires only for those two categories.
+
+Full guide: https://docs.mobimatter.com/docs/guides/test-products
