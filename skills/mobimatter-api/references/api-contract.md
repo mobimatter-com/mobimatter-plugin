@@ -14,7 +14,8 @@ the spec wins.
 | `api-key` | Merchant API key, from the Partner Portal API section |
 | `merchantId` | Merchant id, from the same place |
 
-There is one server. No sandbox, no staging. Every write is production.
+There is one server. No separate sandbox, no staging. Every write is production, including
+orders for the $0.01 test products in `products.md`.
 
 ## Response envelopes are not uniform
 

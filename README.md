@@ -43,8 +43,9 @@ too — the contract it generates from is language-neutral.
 
 ## Why it is careful
 
-The MobiMatter API moves real money and has no sandbox. Creating an order
-authorizes the merchant's wallet; completing it captures the funds. There is no
+The MobiMatter API moves real money and has no separate sandbox; test your
+integration with the $0.01 [test products](https://docs.mobimatter.com/docs/guides/test-products).
+Creating an order authorizes the merchant's wallet; completing it captures the funds. There is no
 idempotency key, so a blindly retried write can double-charge and provision two
 eSIMs for one payment.
 

@@ -8,7 +8,8 @@ description: Use when adding MobiMatter eSIM functionality to a project - sellin
 Writes MobiMatter eSIM integration code into the project you are working in,
 generated against the live API contract published at docs.mobimatter.com.
 
-**Core principle:** the MobiMatter API spends real money. There is no sandbox.
+**Core principle:** the MobiMatter API spends real money. There is no separate
+sandbox; the developer tests with the USD 0.01 test products in `references/products.md`.
 `POST /api/v2/order` authorizes the merchant's wallet and `PUT /api/v2/order/complete`
 captures it. You generate code that spends money; you never spend it yourself.
 
@@ -122,7 +123,7 @@ file layout; the names below describe responsibilities, not required filenames.
 
 Full endpoint reference: `references/api-contract.md`.
 Flow logic and the guardrail tests: `references/flows.md`.
-Product and line-item field meanings: `references/products.md`.
+Product and line-item field meanings, and the test products: `references/products.md`.
 Error mapping: `references/errors.md`.
 Webhook payload and verification: `references/webhooks.md`.
 
@@ -194,7 +195,7 @@ back through order history that gets the wrong answer once a replacement exists.
 | "One usage poll every 30s keeps the UI fresh" | It hammers the upstream provider for a screen nobody is looking at. |
 | "The local active flag is enough to block ordering" | The catalogue is only as fresh as the last sync. Check live before charging. |
 | "productCategory should be a strict union type" | Historical orders carry retired values such as `physical_sim` and will throw. |
-| "I'll just curl the API to test the order flow" | That spends real money. Generate the code and let the developer run it. |
+| "I'll just curl the API to test the order flow" | That spends real money, even with a USD 0.01 test product. Generate the code and let the developer run it against the test products. |
 
 ## Assumptions to state when you generate
 
@@ -202,3 +203,4 @@ back through order history that gets the wrong answer once a replacement exists.
   API returns one; the published spec does not define it.
 - The generated code has not been run against the live API. Testing it, reviewing
   it, and everything it does in production are the developer's responsibility.
+  Point them at the test products in `references/products.md` for a first run.
