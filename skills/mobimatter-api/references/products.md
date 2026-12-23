@@ -113,7 +113,7 @@ for a first end-to-end run of the code you generate.
 | Product | `productId` | `productCategory` |
 |---|---|---|
 | Test 1 GB | `75b98dc7-c026-48c1-9fee-465681382d39` | `esim_realtime` |
-| Test 2GB | `24f5ebfc-4335-4227-9ef6-d9482502e32e` | `esim_realtime` |
+| Test 2 GB | `24f5ebfc-4335-4227-9ef6-d9482502e32e` | `esim_realtime` |
 | TopUp Test 1 GB | `2087df0d-9d5d-4035-83d0-3374e49fbaf2` | `esim_addon` |
 
 - **Off by default.** A Partner Portal Admin turns on *Enable test products in your
